@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html class="light scroll-smooth" lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Chiquitos | Seu delivery e gestão em uma plataforma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- CDN do AOS para animações de Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-container": "#dae2fd",
+                        "inverse-primary": "#ffb4a4",
+                        "on-primary-fixed": "#3e0500",
+                        "surface-variant": "#e1e3e4",
+                        "surface-container": "#edeeef",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "tertiary-container": "#66768d",
+                        "on-tertiary-container": "#fdfcff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "secondary-fixed": "#dae2fd",
+                        "on-primary-container": "#fffbff",
+                        "primary-container": "#dc3311",
+                        "tertiary": "#4d5d73",
+                        "surface": "#f8f9fa",
+                        "on-secondary-container": "#5c647a",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f4f5",
+                        "primary": "#b41f00",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed": "#131b2e",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#565e74",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-bright": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "inverse-surface": "#2e3132",
+                        "background": "#f8f9fa",
+                        "surface-tint": "#b82000",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "primary-fixed": "#ffdad3",
+                        "on-secondary": "#ffffff",
+                        "outline": "#916f68",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "primary-fixed-dim": "#ffb4a4",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#e5beb5",
+                        "on-primary-fixed-variant": "#8d1600",
+                        "on-surface-variant": "#5c403a",
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed": "#d3e4fe"
+                },
+                "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                },
+                "spacing": {
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "2xl": "48px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "margin-mobile": "16px"
+                },
+                "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                },
+                "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400"}]
+                }
+              },
+            },
+          }
+        </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% -20%, #ffdad3 0%, #f8f9fa 60%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .nav-scrolled {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl shadow-sm transition-all duration-300">
+    <nav class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-[1280px] mx-auto">
+        <div class="font-display-lg text-display-lg text-primary dark:text-inverse-primary tracking-tight cursor-pointer hover:scale-105 transition-transform duration-300">Chiquitos</div>
+        <div class="hidden md:flex items-center gap-xl">
+            <a class="text-on-surface-variant font-label-md hover:text-primary transition-colors duration-300 relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-[2px] after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left" href="#features">Features</a>
+
+            <button class="bg-primary text-on-primary px-lg py-sm rounded-full font-label-md hover:opacity-90 hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-300">Start Now</button>
+        </div>
+        <button class="md:hidden text-primary hover:scale-110 active:scale-95 transition-transform">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </nav>
+</header>
+
+<main>
+<!-- Hero Section -->
+<section class="pt-32 pb-20 md:pt-48 md:pb-32 hero-gradient overflow-hidden">
+    <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop text-center">
+        <h1 data-aos="fade-up" data-aos-duration="1000" class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-md max-w-4xl mx-auto leading-tight">
+            Seu delivery e sua gestão em uma única plataforma
+        </h1>
+        <p data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000" class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-2xl mx-auto">
+            Receba pedidos, organize sua operação, acompanhe entregas e aumente suas vendas com a Chiquitos.
+        </p>
+        <div data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000" class="flex flex-col md:flex-row items-center justify-center gap-md mb-2xl">
+            <button class="w-full md:w-auto bg-primary text-on-primary px-2xl py-md rounded-full font-label-md text-lg shadow-lg hover:shadow-xl hover:-translate-y-1 active:scale-95 transition-all duration-300">
+                Começar Agora
+            </button>
+            <button class="w-full md:w-auto glass-card text-on-surface px-2xl py-md rounded-full font-label-md text-lg hover:bg-surface-container hover:-translate-y-1 active:scale-95 transition-all duration-300">
+                Solicitar Demonstração
+            </button>
+        </div>
+        <div data-aos="zoom-in" data-aos-delay="600" data-aos-duration="1200" class="relative mt-2xl max-w-5xl mx-auto rounded-lg overflow-hidden shadow-2xl border border-outline-variant/30 group">
+            <img alt="Dashboard Mockup" class="w-full aspect-[16/9] object-cover group-hover:scale-[1.02] transition-transform duration-700" src="https://images.unsplash.com/photo-1659353740953-c93814e4a2a5?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent pointer-events-none"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Grid -->
+<section class="py-20 md:py-32 bg-white overflow-hidden" id="features">
+    <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+        <div class="text-center mb-2xl" data-aos="fade-up">
+            <span class="text-primary font-label-md uppercase tracking-widest">Benefícios</span>
+            <h2 class="font-headline-lg text-headline-lg mt-sm">Tudo o que seu negócio precisa</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+            <!-- Benefit 1 -->
+            <div data-aos="fade-up" data-aos-delay="100" class="p-xl rounded-lg glass-card border border-surface-container-high hover:border-primary/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center mb-md group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                    <span class="material-symbols-outlined text-primary">trending_up</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md mb-sm group-hover:text-primary transition-colors duration-300">Mais vendas</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">Otimize sua conversão com um cardápio digital rápido e intuitivo para seus clientes.</p>
+            </div>
+            <!-- Benefit 2 -->
+            <div data-aos="fade-up" data-aos-delay="200" class="p-xl rounded-lg glass-card border border-surface-container-high hover:border-primary/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center mb-md group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                    <span class="material-symbols-outlined text-primary">monitoring</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md mb-sm group-hover:text-primary transition-colors duration-300">Gestão em tempo real</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">Acompanhe cada pedido e status da operação do seu restaurante de onde estiver.</p>
+            </div>
+            <!-- Benefit 3 -->
+            <div data-aos="fade-up" data-aos-delay="300" class="p-xl rounded-lg glass-card border border-surface-container-high hover:border-primary/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center mb-md group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                    <span class="material-symbols-outlined text-primary">analytics</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md mb-sm group-hover:text-primary transition-colors duration-300">Relatórios</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">Dados precisos sobre faturamento, pratos mais vendidos e comportamento do cliente.</p>
+            </div>
+            <!-- Benefit 4 -->
+            <div data-aos="fade-up" data-aos-delay="100" class="p-xl rounded-lg glass-card border border-surface-container-high hover:border-primary/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center mb-md group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                    <span class="material-symbols-outlined text-primary">local_shipping</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md mb-sm group-hover:text-primary transition-colors duration-300">Controle de entregas</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">Roteirização inteligente e acompanhamento dos seus motoboys em tempo real.</p>
+            </div>
+            <!-- Benefit 5 -->
+            <div data-aos="fade-up" data-aos-delay="200" class="p-xl rounded-lg glass-card border border-surface-container-high hover:border-primary/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center mb-md group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                    <span class="material-symbols-outlined text-primary">groups</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md mb-sm group-hover:text-primary transition-colors duration-300">Gestão de equipe</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">Controle permissões de acesso e acompanhe a produtividade de cada colaborador.</p>
+            </div>
+            <!-- Benefit 6 -->
+            <div data-aos="fade-up" data-aos-delay="300" class="p-xl rounded-lg glass-card border border-surface-container-high hover:border-primary/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center mb-md group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                    <span class="material-symbols-outlined text-primary">volunteer_activism</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md mb-sm group-hover:text-primary transition-colors duration-300">Fidelização</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">Crie cupons de desconto, programas de pontos e mantenha seus clientes voltando.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SESSÃO DE ESTATÍSTICAS (COMENTADA)
+<section class="py-16 bg-surface-container-low">
+<div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-xl text-center">
+<div>
+<div class="font-display-lg text-display-lg text-primary">+10k</div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider">Pedidos mensais</p>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-primary">+500</div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider">Estabelecimentos</p>
+</div>
+<div>
+<div class="font-display-lg text-display-lg text-primary">99.9%</div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-wider">Uptime Garantido</p>
+</div>
+</div>
+</div>
+</section>
+-->
+
+<!-- How it Works (Timeline) -->
+<section class="py-20 md:py-32 overflow-hidden">
+    <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+        <div class="text-center mb-2xl" data-aos="fade-up">
+            <span class="text-primary font-label-md uppercase tracking-widest">Processo</span>
+            <h2 class="font-headline-lg text-headline-lg mt-sm">Como funciona?</h2>
+        </div>
+        <div class="relative grid grid-cols-1 md:grid-cols-4 gap-lg">
+            <!-- Step 1 -->
+            <div data-aos="fade-right" data-aos-delay="100" class="relative z-10 text-center flex flex-col items-center group">
+                <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-display-lg text-2xl mb-md group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">1</div>
+                <h4 class="font-headline-md text-headline-md mb-xs">Cadastro</h4>
+                <p class="font-body-sm text-on-surface-variant px-md">Configure seu perfil e cardápio em minutos.</p>
+            </div>
+            <!-- Step 2 -->
+            <div data-aos="fade-right" data-aos-delay="200" class="relative z-10 text-center flex flex-col items-center group">
+                <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-display-lg text-2xl mb-md group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">2</div>
+                <h4 class="font-headline-md text-headline-md mb-xs">Receba Pedidos</h4>
+                <p class="font-body-sm text-on-surface-variant px-md">Centralize pedidos de WhatsApp e site em uma tela.</p>
+            </div>
+            <!-- Step 3 -->
+            <div data-aos="fade-right" data-aos-delay="300" class="relative z-10 text-center flex flex-col items-center group">
+                <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-display-lg text-2xl mb-md group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">3</div>
+                <h4 class="font-headline-md text-headline-md mb-xs">Gestão</h4>
+                <p class="font-body-sm text-on-surface-variant px-md">Acompanhe preparo, estoque e financeiro.</p>
+            </div>
+            <!-- Step 4 -->
+            <div data-aos="fade-right" data-aos-delay="400" class="relative z-10 text-center flex flex-col items-center group">
+                <div class="w-16 h-16 rounded-full bg-primary text-on-primary flex items-center justify-center font-display-lg text-2xl mb-md group-hover:scale-110 group-hover:shadow-lg transition-all duration-300">4</div>
+                <h4 class="font-headline-md text-headline-md mb-xs">Cresça</h4>
+                <p class="font-body-sm text-on-surface-variant px-md">Use os relatórios para expandir sua marca.</p>
+            </div>
+            <!-- Background Line -->
+            <div class="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-1 bg-primary-fixed -z-0"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Visual Showcase -->
+<section class="py-20 md:py-32 bg-surface-container-lowest overflow-hidden">
+    <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+        <div class="flex flex-col md:flex-row items-center gap-2xl">
+            <div class="w-full md:w-1/2" data-aos="fade-dash-left" data-aos-duration="1000">
+                <h2 class="font-headline-lg text-headline-lg mb-lg">Integração Total com seu Fluxo de Trabalho</h2>
+                <ul class="space-y-md">
+                    <li class="flex gap-md group cursor-pointer">
+                        <span class="material-symbols-outlined text-primary group-hover:scale-120 transition-transform duration-300">check_circle</span>
+                        <div>
+                            <h4 class="font-headline-md text-headline-md text-lg group-hover:text-primary transition-colors duration-300">WhatsApp Business</h4>
+                            <p class="font-body-md text-on-surface-variant">Automatize as respostas e pedidos vindos do app mais usado do Brasil.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-md group cursor-pointer">
+                        <span class="material-symbols-outlined text-primary group-hover:scale-120 transition-transform duration-300">check_circle</span>
+                        <div>
+                            <h4 class="font-headline-md text-headline-md text-lg group-hover:text-primary transition-colors duration-300">Financeiro Integrado</h4>
+                            <p class="font-body-md text-on-surface-variant">Fluxo de venda em dinheiro, pix e cartão integrado.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-md group cursor-pointer">
+                        <span class="material-symbols-outlined text-primary group-hover:scale-120 transition-transform duration-300">check_circle</span>
+                        <div>
+                            <h4 class="font-headline-md text-headline-md text-lg group-hover:text-primary transition-colors duration-300">Gestão Facilitada</h4>
+                            <p class="font-body-md text-on-surface-variant">Gerencie seu negócio sem dor de cabeça.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="w-full md:w-1/2 relative" data-aos="fade-left" data-aos-duration="1000">
+                <div class="bg-primary/5 rounded-lg p-xl aspect-square flex items-center justify-center">
+                    <img alt="Features visualization" class="rounded-lg shadow-xl w-full max-w-sm rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1ORLbzI35B-c7r3TKugvAfS7CgCLURY2Hh8_HGxQFteQVt8YtfZrBLE5n47e9j30S0zVQ4NRSGoTmLHO6Y3dLcTJMd1a0XSD1SqwCe_PFRvsJvhBcgkzT6lBzAXYPZqH5rtm68ipbH5DNGzkpyebCSJO6o2wnxyQtcvJhkw2-8DYaiuhWWKdJdbUqWEcdeiQqGQJ4XitkeFh0f-sc_sNAFV_f7-b93P2x5BkBrnUnLgdi5vkgDZUGtAjAgYL0dnFfgpO5Ro3iaBo"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials COMENTADA -->
+ <!--
+ <section class="py-20 md:py-32 overflow-hidden">
+     <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+         <div class="text-center mb-2xl" data-aos="fade-up">
+             <h2 class="font-headline-lg text-headline-lg">O que dizem nossos parceiros</h2>
+         </div>
+         <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+             <div data-aos="fade-up" data-aos-delay="100" class="p-xl bg-white rounded-lg border border-outline-variant/30 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                 <p class="font-body-md text-on-surface-variant italic mb-lg">"A Chiquitos transformou minha pizzaria. Antes eu me perdia nos pedidos do Whats, agora tudo flui sozinho."</p>
+                 <div class="mt-auto flex items-center gap-md">
+                     <img alt="Customer Photo" class="w-12 h-12 rounded-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvgeEbmS0jxLfCfJICwuvz2d4V2nKn0biZ30PwxolUjfcn-ga4sY27ll6t5NYvw3_Dy5p-1Bwb-BAV-6Wokm5wOiqqeNk4vbg_vuEYybVBEF4-hJOlzS1hq_5H9mJ5lb1gxk0XVjUoiq7Ur-9hBWramOHDCYcjb_PBMwGhq5eBgV94Fd7ZC1WzknllGbvSDQD3ROPrVcMwzJVLMXcj5KCcg7ORNkHIHG_W6OW9z42xvCUKNkxmvxlVhrAaw_oE4G2iGPxM26O1Ptw"/>
+                     <div>
+                         <p class="font-label-md">Ricardo Silva</p>
+                         <p class="font-label-sm text-on-surface-variant">Don Peppe Pizzaria</p>
+                     </div>
+                 </div>
+             </div>
+             <div data-aos="fade-up" data-aos-delay="200" class="p-xl bg-white rounded-lg border border-outline-variant/30 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                 <p class="font-body-md text-on-surface-variant italic mb-lg">"A gestão de estoque deles é a melhor que já usei. Economizamos 15% em desperdício no primeiro mês."</p>
+                 <div class="mt-auto flex items-center gap-md">
+                     <img alt="Customer Photo" class="w-12 h-12 rounded-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXu7SZOBseHC2VjgtOtjVPxV5Cdbkr6j2mFmgUPOP4-iDNFuiFb5dNKTPfHeg_dA1G2nRcOkJA4weDYS8RczcSPcT0By5RU5AAzeUJQ4EqRzyz5cWluakxoYqzGAWt7ahkXmbVugynQu95RaVVCosf3qu2R2hUZ8ycH8ZPINeQnC3OYih7kBppKeK77lu08fNhozBwthmGvpwIpty46Ne3rqz8uHZKOjbU6u2K2-BqK3YWdyDXL5L5UxjsiYv1zF2ECm9eQAmDelHg8"/>
+                     <div>
+                         <p class="font-label-md">Julia Mendes</p>
+                         <p class="font-label-sm text-on-surface-variant">Green Salad Co.</p>
+                     </div>
+                 </div>
+             </div>
+             <div data-aos="fade-up" data-aos-delay="300" class="p-xl bg-white rounded-lg border border-outline-variant/30 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                 <p class="font-body-md text-on-surface-variant italic mb-lg">"O suporte é incrível e a plataforma é muito intuitiva. Meus funcionários aprenderam a usar em um dia."</p>
+                 <div class="mt-auto flex items-center gap-md">
+                     <img alt="Customer Photo" class="w-12 h-12 rounded-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTFJaGxRVZwe_4QS_NGTnK59VF3Zy-pmxGLaQT9UULk8J6y2-QIU7_dmtAfJeic1mtVeF54RQ3HmnMXQ5wTkM6goP3U5W3c0lJBFF3c8qi9msOD_xOmS5_57FCcWhfBG_U50l7jIoMuLeTUGMkhH3HRoFIApb68HlfhaxrmJvbnjjtO_4oLfsv0CLk76Shx8Oeko9aI_QyfkK_ylmEjdL8pABXcsVQk1qo_DjEraR6H74nvVmH_txsKbVGKWZubijV75vth8njy1U"/>
+                     <div>
+                         <p class="font-label-md">Felipe Araújo</p>
+                         <p class="font-label-sm text-on-surface-variant">Hambúrguer do Chef</p>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </div>
+ </section>
+ -->
+
+<!-- SESSÃO DE PLANOS (COMENTADA)
+<section class="py-20 md:py-32 bg-surface" id="plans">
+<div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-2xl">
+<h2 class="font-headline-lg text-headline-lg">Planos para todos os tamanhos</h2>
+<p class="text-on-surface-variant">Escolha o plano ideal para a sua jornada de crescimento.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-end">
+<div class="p-xl rounded-lg glass-card border border-outline-variant/30 hover:scale-[1.02] transition-transform">
+<h3 class="font-headline-md text-headline-md mb-sm">Starter</h3>
+<div class="mb-lg">
+<span class="text-display-lg font-display-lg">R$ 149</span>
+<span class="text-on-surface-variant">/mês</span>
+</div>
+<ul class="space-y-sm mb-2xl">
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-sm">check</span> Até 300 pedidos/mês</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-sm">check</span> Cardápio Digital</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-sm">check</span> Suporte Via Chat</li>
+</ul>
+<button class="w-full py-md rounded-full border border-primary text-primary font-label-md hover:bg-primary/5 transition-all">Começar Agora</button>
+</div>
+<div class="p-xl rounded-lg bg-white shadow-xl border-2 border-primary relative transform md:scale-110 z-10">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-lg py-xs rounded-full text-xs font-bold uppercase">Mais Popular</div>
+<h3 class="font-headline-md text-headline-md mb-sm">Professional</h3>
+<div class="mb-lg">
+<span class="text-display-lg font-display-lg">R$ 299</span>
+<span class="text-on-surface-variant">/mês</span>
+</div>
+<ul class="space-y-sm mb-2xl">
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-sm">check</span> Pedidos Ilimitados</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-sm">check</span> Integração WhatsApp</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-sm">check</span> Gestão de Estoque</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-sm">check</span> Relatórios Avançados</li>
+</ul>
+<button class="w-full py-md rounded-full bg-primary text-on-primary font-label-md shadow-lg shadow-primary/20 hover:opacity-90 transition-all">Escolher Professional</button>
+</div>
+<div class="p-xl rounded-lg glass-card border border-outline-variant/30 hover:scale-[1.02] transition-transform">
+<h3 class="font-headline-md text-headline-md mb-sm">Enterprise</h3>
+<div class="mb-lg">
+<span class="text-display-lg font-display-lg">R$ 599</span>
+<span class="text-on-surface-variant">/mês</span>
+</div>
+<ul class="space-y-sm mb-2xl">
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-sm">check</span> Múltiplas Unidades</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-sm">check</span> Gerente de Conta</li>
+<li class="flex items-center gap-xs"><span class="material-symbols-outlined text-primary text-sm">check</span> API para Integrações</li>
+</ul>
+<button class="w-full py-md rounded-full border border-primary text-primary font-label-md hover:bg-primary/5 transition-all">Falar com Consultor</button>
+</div>
+</div>
+</div>
+</section>
+-->
+
+<!-- SESSÃO DE FAQ / DÚVIDAS (COMENTADA)
+<section class="py-20 md:py-32">
+<div class="max-w-[800px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-2xl">
+<h2 class="font-headline-lg text-headline-lg">Dúvidas Frequentes</h2>
+</div>
+<div class="space-y-md">
+<details class="group p-lg bg-surface rounded-lg cursor-pointer transition-all">
+<summary class="flex justify-between items-center font-headline-md text-headline-md text-lg list-none">
+                            Como funciona o período de teste?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-md font-body-md text-on-surface-variant">Você tem 7 dias para testar todas as funcionalidades do plano Professional sem compromisso e sem precisar cadastrar cartão de crédito.</p>
+</details>
+<details class="group p-lg bg-surface rounded-lg cursor-pointer transition-all">
+<summary class="flex justify-between items-center font-headline-md text-headline-md text-lg list-none">
+                            Posso cancelar a qualquer momento?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-md font-body-md text-on-surface-variant">Sim! Nossos planos não possuem fidelidade. Você pode cancelar quando quiser através do painel administrativo.</p>
+</details>
+<details class="group p-lg bg-surface rounded-lg cursor-pointer transition-all">
+<summary class="flex justify-between items-center font-headline-md text-headline-md text-lg list-none">
+                            Tenho suporte humanizado?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-md font-body-md text-on-surface-variant">Com certeza. Nossa equipe de suporte está disponível via chat e WhatsApp das 9h às 22h, todos os dias da semana.</p>
+</details>
+</div>
+</div>
+</section>
+-->
+
+<!-- Final CTA -->
+<section class="py-20 md:py-32 px-margin-mobile overflow-hidden">
+    <div data-aos="zoom-in-up" data-aos-duration="1000" class="max-w-[1280px] mx-auto bg-primary rounded-lg p-2xl text-center relative overflow-hidden shadow-2xl">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_#dc3311,_transparent)] opacity-50"></div>
+        <div class="relative z-10">
+            <h2 class="font-display-lg text-display-lg text-on-primary mb-md">Transforme seu negócio hoje mesmo</h2>
+            <p class="font-body-lg text-on-primary/80 mb-xl max-w-xl mx-auto">Junte-se a Chiquitos e transforme seu negócio!</p>
+            <button class="bg-white text-primary px-2xl py-md rounded-full font-headline-md text-lg hover:bg-surface-container hover:scale-105 active:scale-95 hover:shadow-lg transition-all duration-300">
+                Entrar em contato
+            </button>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full rounded-t-lg bg-surface-container-lowest dark:bg-surface-container-low border-t border-outline-variant mt-20">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-xl px-margin-mobile md:px-margin-desktop py-2xl max-w-[1280px] mx-auto">
+        <div class="col-span-1 md:col-span-1">
+            <div class="font-headline-md text-headline-md text-primary dark:text-inverse-primary mb-md">Chiquitos</div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">A plataforma definitiva para gestão de delivery e logística moderna.</p>
+        </div>
+        <div>
+            <h4 class="font-label-md text-label-md text-on-surface mb-lg uppercase tracking-wider">Produto</h4>
+            <ul class="space-y-sm">
+                <li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Features</a></li>
+                <li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Plans</a></li>
+                <li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Pricing</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-label-md text-label-md text-on-surface mb-lg uppercase tracking-wider">Empresa</h4>
+            <ul class="space-y-sm">
+                <li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Sobre Nós</a></li>
+                <li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Contato</a></li>
+                <li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Blog</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-label-md text-label-md text-on-surface mb-lg uppercase tracking-wider">Legal</h4>
+            <ul class="space-y-sm">
+                <li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Privacy Policy</a></li>
+                <li><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="px-margin-mobile md:px-margin-desktop py-lg border-t border-outline-variant max-w-[1280px] mx-auto text-center md:text-left">
+        <p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 Chiquitos. All rights reserved. Precision logistics for modern merchants.</p>
+    </div>
+</footer>
+
+<!-- Script do AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // Inicialização das animações com configurações fluidas
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100,
+        easing: 'ease-out-cubic'
+    });
+
+    // Efeito sutil no Header ao rolar a página
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 20) {
+            header.classList.add('nav-scrolled');
+        } else {
+            header.classList.remove('nav-scrolled');
+        }
+    });
+</script>
+</body>
+</html>
